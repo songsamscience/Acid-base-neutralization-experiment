@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중화반응 가상실험실</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <header class="glass-panel">
+        <h1>중화반응 가상실험실 (HCl + NaOH)</h1>
+        <p>묽은 염산(HCl)에 수산화 나트륨(NaOH) 수용액을 한 방울씩 떨어뜨리며 일어나는 변화를 관찰해 보세요.</p>
+    </header>
+
+    <main>
+        <!-- 거시적 관점: 실험 도구 및 비커 -->
+        <section class="glass-panel macro-section">
+            <div class="section-title">거시적 변화 관찰</div>
+            
+            <div class="experiment-apparatus">
+                <!-- 뷰렛 (NaOH 떨어뜨리는 곳) -->
+                <div class="burette">
+                    <div class="burette-liquid"></div>
+                    <div class="burette-valve"></div>
+                    <div class="drop" id="drop"></div>
+                </div>
+
+                <!-- 비커 (HCl + 지시약) -->
+                <div class="beaker-container">
+                    <div class="beaker">
+                        <!-- 지시약 색상 적용 영역 -->
+                        <div class="liquid" id="beakerLiquid"></div>
+                        <div class="beaker-markings">
+                            <span>100</span>
+                            <span>50</span>
+                        </div>
+                    </div>
+                    <div class="thermometer">
+                        <div class="temp-bar-bg">
+                            <div class="temp-bar" id="tempBar"></div>
+                        </div>
+                        <div class="temp-value" id="tempValue">25.0°C</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="addDropBtn" class="btn primary">한 방울 넣기</button>
+                <button id="autoAddBtn" class="btn secondary">연속 넣기</button>
+                <button id="resetBtn" class="btn danger">초기화</button>
+            </div>
+            
+            <div class="status-board">
+                <p>추가된 NaOH 부피: <strong id="baseVolumeText">0</strong> mL</p>
+                <p>현재 pH 지시약 (BTB): <strong id="indicatorText">노란색 (산성)</strong></p>
+            </div>
+        </section>
+
+        <!-- 미시적 관점: 이온 모형 애니메이션 -->
+        <section class="glass-panel micro-section">
+            <div class="section-title">미시적 이온 모형</div>
+            <p class="micro-desc">이온의 움직임과 중화반응(H⁺ + OH⁻ &rarr; H₂O) 관찰</p>
+            <div class="micro-view" id="microView">
+                <!-- 이온들이 자바스크립트로 동적 생성되어 여기 추가됨 -->
+            </div>
+            <div class="legend">
+                <span class="legend-item"><span class="dot h-ion"></span> H⁺</span>
+                <span class="legend-item"><span class="dot cl-ion"></span> Cl⁻</span>
+                <span class="legend-item"><span class="dot na-ion"></span> Na⁺</span>
+                <span class="legend-item"><span class="dot oh-ion"></span> OH⁻</span>
+                <span class="legend-item"><span class="dot h2o-molecule"></span> H₂O</span>
+            </div>
+        </section>
+
+        <!-- 그래프 관점: 실시간 데이터 -->
+        <section class="glass-panel graph-section">
+            <div class="section-title">데이터 분석</div>
+            
+            <div class="chart-container">
+                <canvas id="ionChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="tempChart"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+:root {
+    /* Color Palette */
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --secondary-color: #10b981;
+    --secondary-hover: #059669;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    
+    --bg-dark: #e0f2fe; /* Light Pastel Blue */
+    --text-main: #0f172a;
+    --text-muted: #334155;
+    
+    /* BTB Indicator Colors */
+    --color-acid: rgba(241, 196, 15, 0.7);   /* Yellow */
+    --color-neutral: rgba(46, 204, 113, 0.7); /* Green */
+    --color-base: rgba(52, 152, 219, 0.7);    /* Blue */
+
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Dynamic Animated Background Mesh */
+.background-mesh {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: radial-gradient(circle at 15% 50%, rgba(186, 230, 253, 0.8), transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(191, 219, 254, 0.8), transparent 40%);
+    filter: blur(60px);
+    animation: pulse 15s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #2563eb, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* Layout */
+main {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 1.5rem;
+    padding: 0 2rem 2rem 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+@media (max-width: 1200px) {
+    main { grid-template-columns: 1fr 1fr; }
+    .graph-section { grid-column: span 2; }
+}
+
+@media (max-width: 800px) {
+    main { grid-template-columns: 1fr; }
+    .graph-section { grid-column: span 1; }
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: var(--glass-shadow);
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    color: #1e293b;
+}
+
+/* Macro Section (Experiment Apparatus) */
+.experiment-apparatus {
+    position: relative;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.burette {
+    position: relative;
+    width: 30px;
+    height: 150px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top: none;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.burette-liquid {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    height: 100px; /* Changes dynamically */
+    background: rgba(255, 255, 255, 0.8);
+    transition: height 0.3s;
+}
+
+.burette-valve {
+    position: absolute;
+    bottom: 5px;
+    left: -10px;
+    width: 50px;
+    height: 10px;
+    background: #64748b;
+    border-radius: 5px;
+}
+
+.drop {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0;
+}
+
+@keyframes dropFall {
+    0% { top: 150px; opacity: 1; transform: translateX(-50%) scale(1); }
+    80% { opacity: 1; transform: translateX(-50%) scale(1.1, 0.9); }
+    100% { top: 220px; opacity: 0; transform: translateX(-50%) scale(1.5, 0.5); }
+}
+
+.beaker-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.beaker {
+    position: relative;
+    width: 120px;
+    height: 150px;
+    border: 3px solid rgba(255, 255, 255, 0.5);
+    border-top: none;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.liquid {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px; /* Initial acid volume */
+    background: var(--color-acid);
+    transition: background-color 1s ease, height 0.3s ease;
+}
+
+.beaker-markings {
+    position: absolute;
+    left: 5px;
+    bottom: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 0.7rem;
+    color: rgba(0,0,0,0.6);
+}
+
+.thermometer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.temp-bar-bg {
+    width: 15px;
+    height: 100px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.temp-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20%; /* 25C baseline */
+    background: linear-gradient(to top, #3b82f6, #ef4444);
+    transition: height 0.5s ease;
+}
+
+.temp-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: white;
+}
+
+.btn.primary { background: var(--primary-color); }
+.btn.primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.btn.secondary { background: var(--secondary-color); }
+.btn.secondary:hover { background: var(--secondary-hover); transform: translateY(-2px); }
+.btn.danger { background: var(--danger-color); }
+.btn.danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.status-board {
+    background: rgba(255,255,255,0.4);
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.status-board p { margin-bottom: 0.5rem; }
+.status-board p:last-child { margin-bottom: 0; }
+
+/* Micro Section */
+.micro-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.micro-view {
+    width: 100%;
+    height: 350px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.ion {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: white;
+    transition: transform 0.5s;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+.h-ion { background: #ef4444; } /* Red */
+.cl-ion { background: #10b981; } /* Green */
+.na-ion { background: #f59e0b; } /* Yellow/Orange */
+.oh-ion { background: #3b82f6; } /* Blue */
+.h2o-molecule { 
+    background: #8b5cf6; /* Purple */
+    width: 32px;
+    height: 32px;
+    border-radius: 12px; 
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+/* Graph Section */
+.chart-container {
+    position: relative;
+    height: 220px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+.chart-container:last-child { margin-bottom: 0; }
