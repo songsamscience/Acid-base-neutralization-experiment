@@ -37,18 +37,19 @@ const resetBtn = document.getElementById('resetBtn');
 // === 차트 초기화 ===
 const ionCtx = document.getElementById('ionChart').getContext('2d');
 const tempCtx = document.getElementById('tempChart').getContext('2d');
-Chart.defaults.color = '#334155';
+Chart.defaults.color = '#cbd5e1';
 Chart.defaults.font.family = 'Pretendard';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.1)';
 
 const ionChart = new Chart(ionCtx, {
     type: 'line',
     data: {
         labels: dataHistory.labels,
         datasets: [
-            { label: 'H⁺ 이온', data: dataHistory.h, borderColor: '#ef4444', backgroundColor: '#ef4444', tension: 0.2 },
-            { label: 'Cl⁻ 이온', data: dataHistory.cl, borderColor: '#10b981', backgroundColor: '#10b981', tension: 0.2 },
-            { label: 'Na⁺ 이온', data: dataHistory.na, borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0.2 },
-            { label: 'OH⁻ 이온', data: dataHistory.oh, borderColor: '#3b82f6', backgroundColor: '#3b82f6', tension: 0.2 }
+            { label: 'H⁺ 이온', data: dataHistory.h, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.1)', fill: true, tension: 0.4 },
+            { label: 'Cl⁻ 이온', data: dataHistory.cl, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', fill: true, tension: 0.4 },
+            { label: 'Na⁺ 이온', data: dataHistory.na, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)', fill: true, tension: 0.4 },
+            { label: 'OH⁻ 이온', data: dataHistory.oh, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.4 }
         ]
     },
     options: {
@@ -69,8 +70,8 @@ const tempChart = new Chart(tempCtx, {
         datasets: [{
             label: '온도 (°C)',
             data: dataHistory.temp,
-            borderColor: '#ec4899',
-            backgroundColor: 'rgba(236, 72, 153, 0.2)',
+            borderColor: '#f43f5e',
+            backgroundColor: 'rgba(244, 63, 94, 0.2)',
             fill: true,
             tension: 0.4
         }]
@@ -123,6 +124,15 @@ class IonParticle {
     }
     
     move() {
+        // Add Brownian jitter
+        this.vx += (Math.random() - 0.5) * 0.5;
+        this.vy += (Math.random() - 0.5) * 0.5;
+        
+        // Limit speed
+        const speedLimit = 1.5;
+        this.vx = Math.max(-speedLimit, Math.min(speedLimit, this.vx));
+        this.vy = Math.max(-speedLimit, Math.min(speedLimit, this.vy));
+
         this.x += this.vx;
         this.y += this.vy;
         
@@ -163,7 +173,13 @@ function triggerNeutralization() {
         h_ion.el.remove();
         oh_ion.el.remove();
         // H2O 추가
-        ions.push(new IonParticle('h2o'));
+        let water = new IonParticle('h2o');
+        // 물 분자가 중화된 위치에서 생성되도록 설정
+        water.x = (h_ion.x + oh_ion.x) / 2;
+        water.y = (h_ion.y + oh_ion.y) / 2;
+        water.el.classList.add('flash-effect');
+        setTimeout(() => water.el.classList.remove('flash-effect'), 500);
+        ions.push(water);
     }
 }
 
@@ -225,6 +241,9 @@ function updateUI() {
     // 온도계 바 업데이트
     let tempPercent = ((temperature - 20) / 20) * 100; // 20~40도 기준
     tempBar.style.height = `${tempPercent}%`;
+    const thermometer = document.querySelector('.thermometer');
+    if (temperature > 28) thermometer.classList.add('hot');
+    else thermometer.classList.remove('hot');
     
     // 비커 용액 높이 증가
     let baseHeight = 40;
